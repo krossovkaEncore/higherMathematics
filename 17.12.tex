@@ -1,0 +1,174 @@
+\documentclass[12pt,a4paper]{article}
+
+% Компиляция: XeLaTeX
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setmainfont{Noto Serif}
+
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{microtype}
+
+\geometry{left=2.2cm,right=2.2cm,top=2cm,bottom=2cm}
+\setstretch{1.08}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{3pt}
+\pagestyle{plain}
+
+\newcommand{\answer}[1]{\begin{center}\colorbox{green!25}{\parbox{0.88\textwidth}{\centering\(\displaystyle #1\)}}\end{center}}
+
+\begin{document}
+
+\begin{center}
+    {\Large\textbf{Дифференциальные уравнения}}\\[4pt]
+    {\normalsize Решения заданий от 17.12}
+\end{center}
+
+\section*{1. Решить дифференциальное уравнение}
+
+Дано:
+\[
+    \frac{dy}{dx}=2y, \qquad y=y(x).
+\]
+
+\textbf{Решение.}
+
+Разделим переменные:
+\[
+    \frac{dy}{y}=2\,dx.
+\]
+
+Проинтегрируем обе части:
+\[
+    \int\frac{dy}{y}=\int 2\,dx,
+\]
+\[
+    \ln|y|=2x+C.
+\]
+
+Переходя от логарифма к показательной форме, получаем:
+\[
+    |y|=e^{2x+C}=e^C e^{2x}.
+\]
+
+Постоянную \(e^C\), учитывая знак, заменим произвольной постоянной \(C_1\):
+\[
+    y=C_1e^{2x}.
+\]
+
+\answer{y(x)=C_1e^{2x},\qquad C_1\in\mathbb{R}}
+
+В исходном файле записано частное решение \(y(x)=e^{2x}\). Оно получается при \(C_1=1\).
+
+\clearpage
+\section*{2. Модель распространения заражения}
+
+Дано:
+\[
+    \frac{dN}{dt}=k\cdot N,
+\]
+где \(N\) -- количество заражённых людей, \(\frac{dN}{dt}\) -- скорость изменения их количества, \(k=5\).
+
+Найти \(N(t)\) при \(t=10\) дней.
+
+\textbf{Решение.}
+
+Разделим переменные:
+\[
+    \frac{dN}{N}=k\,dt.
+\]
+
+Интегрируем:
+\[
+    \int\frac{dN}{N}=\int k\,dt,
+\]
+\[
+    \ln|N|=kt+C.
+\]
+
+Следовательно, общее решение имеет вид:
+\[
+    N(t)=N_0e^{kt},
+\]
+где \(N_0=N(0)\) -- начальное количество заражённых.
+
+В исходном файле используется частный случай \(N_0=1\). Тогда:
+\[
+    N(t)=e^{5t}.
+\]
+
+При \(t=10\):
+\[
+    N(10)=e^{5\cdot 10}=e^{50}.
+\]
+
+\answer{N(10)=e^{50}\approx 5{,}18\cdot 10^{21}}
+
+\textit{Примечание:} если начальное количество заражённых не равно единице, результат следует умножить на \(N_0\): \(N(10)=N_0e^{50}\). В исходном задании значение \(N_0\) отдельно не указано.
+
+\clearpage
+\section*{3. Примеры}
+
+\subsection*{Пример 1}
+
+Дано:
+\[
+    \frac{dy}{dx}=x^2+x+1.
+\]
+
+\textbf{Решение.} Интегрируем правую часть:
+\[
+    y=\int(x^2+x+1)\,dx,
+\]
+\[
+    y=\frac{x^3}{3}+\frac{x^2}{2}+x+C.
+\]
+
+\answer{y(x)=\frac{x^3}{3}+\frac{x^2}{2}+x+C}
+
+\subsection*{Пример 2}
+
+Дано:
+\[
+    \frac{dy}{dt}=y(t).
+\]
+
+\textbf{Решение.} Разделим переменные:
+\[
+    \frac{dy}{y}=dt.
+\]
+
+Интегрируем:
+\[
+    \ln|y|=t+C.
+\]
+
+Отсюда:
+\[
+    y=Ce^t.
+\]
+
+\answer{y(t)=Ce^t}
+
+\subsection*{Пример 3}
+
+Дано:
+\[
+    \frac{dy}{dx}=x^3.
+\]
+
+\textbf{Решение.} Интегрируем:
+\[
+    y=\int x^3\,dx=\frac{x^4}{4}+C.
+\]
+
+\answer{y(x)=\frac{x^4}{4}+C}
+
+\end{document}
